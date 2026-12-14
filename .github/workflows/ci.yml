@@ -1,0 +1,38 @@
+
+name: Ledger CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ledger-ci-gate:
+    name: ledger-ci-gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate ledger data
+        run: bash scripts/check_ledger.sh
+
+      - name: Generate payment ledger report
+        run: bash scripts/generate_ledger.sh
+
+      - name: Display report in Job Summary
+        if: success()
+        run: cat reports/payment-ledger-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload payment ledger report
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-ledger-report
+          path: reports/payment-ledger-report.md
