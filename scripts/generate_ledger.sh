@@ -3,6 +3,7 @@
 
 set -e
 
+
 mkdir -p reports
 
 MAINTAINER_ID=232008516
