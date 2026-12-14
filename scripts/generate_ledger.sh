@@ -2,7 +2,7 @@
 #!/bin/bash
 
 set -e
-CARD_NUMBER=4111-2222-3333-4444
+
 
 mkdir -p reports
 
